@@ -5,30 +5,36 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
-
+import Countries from "./pages/Countries";
+import Country from "./pages/Country";
+import City from "./pages/City";
+import Business from "./pages/Business";
 
 function Router() {
   return (
     <Switch>
-      <Route path={"/"} component={Home} />
-      <Route path={"/404"} component={NotFound} />
-      {/* Final fallback route */}
+      <Route path="/" component={Home} />
+      <Route path="/countries" component={Countries} />
+      <Route path="/:countryCode" component={Country} />
+      <Route path="/:countryCode/:city" component={City} />
+      <Route path="/:countryCode/:city/:businessId/:slug" component={Business} />
+      <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>
   );
 }
 
-// NOTE: About Theme
-// - First choose a default theme according to your design style (dark or light bg), than change color palette in index.css
-//   to keep consistent foreground/background color across components
-// - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
-
+/*
+ * DESIGN: Dark Atlas Interface
+ * Default theme: dark (premium dashboard aesthetic)
+ * Theme toggle: enabled for user preference
+ */
 function App() {
   return (
     <ErrorBoundary>
       <ThemeProvider
-        defaultTheme="light"
-        // switchable
+        defaultTheme="dark"
+        switchable
       >
         <TooltipProvider>
           <Toaster />
